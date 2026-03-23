@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laura Garcia Immobilien | Dein Immobilienmakler in Aachen</title>
+    <meta name="description" content="Immobilienmakler in Aachen mit 4.8 Sternen und 125+ vermittelten Objekten. Verkauf, Vermietung, Hausverwaltung — persönlich, kompetent, fair.">
+    <meta property="og:title" content="Laura Garcia Immobilien — Dein Makler in Aachen">
+    <meta property="og:description" content="Persönliche Immobilienvermittlung in der Kaiserstadt. 4.8 Sterne auf Google. Seit 2013.">
+    <meta property="og:image" content="https://cmspics.onoffice.de/LGI/300px/aachener-dom-mit-altstadt.jpg">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a2744'/><text x='4' y='23' font-family='serif' font-size='20' font-weight='bold' fill='%23c9a96e'>LG</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='30' fill='%231a2744'/><text x='22' y='125' font-family='serif' font-size='110' font-weight='bold' fill='%23c9a96e'>LG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* === RESET & BASE === */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy: #1a2744;
+            --navy-light: #243352;
+            --navy-deep: #111c32;
+            --gold: #c9a96e;
+            --gold-light: #ddc495;
+            --gold-dark: #a8894f;
+            --cream: #faf8f4;
+            --cream-dark: #f0ece4;
+            --white: #ffffff;
+            --text: #2c2c2c;
+            --text-light: #6b6b6b;
+            --text-muted: #999999;
+            --font-display: 'DM Serif Display', Georgia, serif;
+            --font-body: 'Outfit', -apple-system, sans-serif;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --shadow: 0 4px 24px rgba(26,39,68,0.08);
+            --shadow-lg: 0 12px 48px rgba(26,39,68,0.12);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* === HEADLINE SAFETY — PFLICHT === */
+        h1, h2, h3, h4, h5, h6,
+        .hero-title, .section-title, .headline,
+        [class*="title"], [class*="heading"] {
+            word-spacing: normal !important;
+            white-space: normal;
+            overflow-wrap: break-word;
+            text-rendering: optimizeLegibility;
+        }
+        h1 span, h2 span, h3 span,
+        .hero-title span, .section-title span {
+            display: inline;
+            word-spacing: normal;
+        }
+        .word-reveal span {
+            display: inline-block;
+            margin-right: 0.25em;
+        }
+        .word-reveal span:last-child {
+            margin-right: 0;
+        }
+        /* === ENDE HEADLINE SAFETY === */
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* === UTILITY === */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .eyebrow {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .section-pad {
+            padding: 100px 0;
+        }
+
+        /* === SCROLL REVEAL === */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* === NAV === */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(26,39,68,0.06);
+            transition: var(--transition);
+        }
+        .nav.scrolled {
+            box-shadow: 0 2px 20px rgba(26,39,68,0.08);
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--navy);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .nav-logo-text {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            color: var(--navy);
+            line-height: 1.1;
+        }
+        .nav-logo-text small {
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            font-weight: 400;
+            color: var(--text-light);
+            letter-spacing: 0.05em;
+            display: block;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--navy);
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--navy);
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 0.85rem !important;
+            font-weight: 600 !important;
+            transition: var(--transition);
+        }
+        .nav-cta:hover {
+            background: var(--gold-dark);
+            transform: translateY(-1px);
+        }
+        .nav-cta::after { display: none !important; }
+
+        .nav-phone {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--navy);
+        }
+
+        /* === HERO === */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--navy-deep);
+            padding-top: 72px;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(17,28,50,0.92) 0%, rgba(26,39,68,0.75) 50%, rgba(17,28,50,0.88) 100%);
+            z-index: 2;
+        }
+        .hero-grain {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+        .hero-content {
+            position: relative;
+            z-index: 4;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 24px;
+            width: 100%;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(201,169,110,0.15);
+            border: 1px solid rgba(201,169,110,0.3);
+            padding: 8px 16px;
+            border-radius: 50px;
+            color: var(--gold-light);
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 32px;
+            animation: fadeInUp 0.8s ease both;
+        }
+        .hero-badge i { width: 14px; height: 14px; }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 20px;
+            max-width: 700px;
+            animation: fadeInUp 0.8s ease 0.15s both;
+        }
+        .hero h1 .gold { color: var(--gold); }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 540px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+            font-weight: 300;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+            animation: fadeInUp 0.8s ease 0.45s both;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold);
+            color: var(--navy-deep);
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(201,169,110,0.3);
+        }
+        .btn-primary i { width: 18px; height: 18px; }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.25);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.4);
+        }
+        .btn-secondary i { width: 18px; height: 18px; }
+
+        .hero-trust {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+        .hero-trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+        .hero-trust-item i { color: var(--gold); width: 16px; height: 16px; }
+        .hero-trust-divider {
+            width: 1px;
+            height: 24px;
+            background: rgba(255,255,255,0.15);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === COUNTERS BAND === */
+        .counters {
+            background: var(--white);
+            padding: 48px 0;
+            border-bottom: 1px solid rgba(26,39,68,0.06);
+        }
+        .counters-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+        .counter-item { padding: 16px; }
+        .counter-number {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            color: var(--navy);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .counter-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        /* === WAS SUCHST DU? — Signature Feature === */
+        .finder {
+            background: var(--cream);
+            padding: 100px 0;
+        }
+        .finder-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .finder-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        .finder-header p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .finder-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .finder-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .finder-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+        .finder-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(201,169,110,0.2);
+        }
+        .finder-card:hover::before { transform: scaleX(1); }
+        .finder-card-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: rgba(201,169,110,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--gold-dark);
+            transition: var(--transition);
+        }
+        .finder-card:hover .finder-card-icon {
+            background: var(--gold);
+            color: var(--white);
+        }
+        .finder-card-icon i { width: 28px; height: 28px; }
+        .finder-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+        .finder-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .finder-card-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gold-dark);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .finder-card:hover .finder-card-link { gap: 10px; }
+        .finder-card-link i { width: 16px; height: 16px; }
+
+        /* === LEISTUNGEN === */
+        .services {
+            background: var(--white);
+            padding: 100px 0;
+        }
+        .services-header {
+            margin-bottom: 64px;
+        }
+        .services-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        .services-header p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            max-width: 520px;
+        }
+        .services-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 64px;
+        }
+        .service-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+        .service-row:nth-child(even) .service-image { order: 2; }
+        .service-row:nth-child(even) .service-text { order: 1; }
+        .service-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            position: relative;
+        }
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .service-image:hover img { transform: scale(1.03); }
+        .service-text h3 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+        .service-text p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        .service-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        .service-features li i {
+            color: var(--gold);
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            border: 2px solid var(--navy);
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .btn-outline:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+        .btn-outline i { width: 16px; height: 16px; }
+
+        /* === MARKTWERT CTA BAND === */
+        .valuation-band {
+            background: var(--navy);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .valuation-band::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+        }
+        .valuation-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .valuation-text h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        .valuation-text p {
+            color: rgba(255,255,255,0.65);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+        .valuation-features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .val-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px 24px;
+            background: rgba(255,255,255,0.05);
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: var(--transition);
+        }
+        .val-feature:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(201,169,110,0.2);
+        }
+        .val-feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(201,169,110,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+        .val-feature-icon i { width: 20px; height: 20px; }
+        .val-feature h4 {
+            color: var(--white);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .val-feature p {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+        /* === TESTIMONIALS === */
+        .testimonials {
+            background: var(--cream);
+            padding: 100px 0;
+        }
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .testimonials-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        .google-stars {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .google-stars .stars { color: #f4b400; font-size: 1.2rem; letter-spacing: 2px; }
+        .google-stars span { font-weight: 600; color: var(--navy); font-size: 1.1rem; }
+        .testimonials-header .review-count {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .testimonial-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 32px;
+            position: relative;
+        }
+        .testimonial-card::before {
+            content: '"';
+            font-family: var(--font-display);
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.2;
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            line-height: 1;
+        }
+        .testimonial-stars {
+            color: #f4b400;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .testimonial-card p {
+            font-size: 0.95rem;
+            color: var(--text);
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .testimonial-author {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+        .testimonial-role {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* === PROZESS === */
+        .process {
+            background: var(--white);
+            padding: 100px 0;
+        }
+        .process-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        .process-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        .process-header p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            position: relative;
+        }
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--cream-dark), var(--gold));
+            opacity: 0.4;
+        }
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+        .step-number {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--cream);
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--gold-dark);
+            position: relative;
+            z-index: 2;
+            transition: var(--transition);
+        }
+        .process-step:hover .step-number {
+            background: var(--gold);
+            color: var(--white);
+        }
+        .process-step h3 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+        .process-step p {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* === ÜBER UNS === */
+        .about {
+            background: var(--cream);
+            padding: 100px 0;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 64px;
+            align-items: center;
+        }
+        .about-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+        }
+        .about-image img {
+            width: 100%;
+            object-fit: cover;
+            aspect-ratio: 4/3;
+        }
+        .about-image-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: var(--navy);
+            color: var(--white);
+            padding: 12px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .about-image-badge strong {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--gold);
+            display: block;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+        .about-text h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            color: var(--navy);
+            margin-bottom: 20px;
+        }
+        .about-text p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+        .about-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+        .about-value {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: var(--white);
+            border-radius: var(--radius-sm);
+        }
+        .about-value i {
+            color: var(--gold);
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        .about-value span {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        /* === AACHEN BAND === */
+        .aachen-band {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+        }
+        .aachen-band img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .aachen-band-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(17,28,50,0.85), rgba(17,28,50,0.4));
+            display: flex;
+            align-items: center;
+        }
+        .aachen-band-text {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+        .aachen-band-text h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            color: var(--white);
+            margin-bottom: 12px;
+            max-width: 500px;
+        }
+        .aachen-band-text p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1rem;
+            max-width: 480px;
+            line-height: 1.7;
+        }
+
+        /* === KONTAKT === */
+        .contact {
+            background: var(--white);
+            padding: 100px 0;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 64px;
+        }
+        .contact-info h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+        .contact-info > p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 36px;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        .contact-detail-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(201,169,110,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-dark);
+            flex-shrink: 0;
+        }
+        .contact-detail-icon i { width: 20px; height: 20px; }
+        .contact-detail-text {
+            font-size: 0.9rem;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        .contact-detail-text strong {
+            display: block;
+            color: var(--navy);
+            font-size: 0.85rem;
+            margin-bottom: 2px;
+        }
+        .contact-detail-text a {
+            color: var(--gold-dark);
+            font-weight: 500;
+        }
+
+        .contact-form-wrap {
+            background: var(--cream);
+            border-radius: var(--radius);
+            padding: 40px;
+        }
+        .contact-form-wrap h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--navy);
+            margin-bottom: 24px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid rgba(26,39,68,0.12);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 16px;
+            color: var(--text);
+            background: var(--white);
+            transition: var(--transition);
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,169,110,0.1);
+        }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .form-submit:hover {
+            background: var(--gold-dark);
+            transform: translateY(-1px);
+        }
+        .form-submit i { width: 18px; height: 18px; }
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        .form-success.active {
+            display: block;
+        }
+        .form-success i {
+            width: 56px;
+            height: 56px;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+        .form-success h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+        .form-success p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* === FOOTER === */
+        .footer {
+            background: var(--navy-deep);
+            padding: 64px 0 0;
+        }
+        .footer-main {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 48px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .footer-logo-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(201,169,110,0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .footer-logo-text {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            color: var(--white);
+            line-height: 1.2;
+        }
+        .footer-logo-text small {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.4);
+            font-weight: 300;
+            display: block;
+        }
+        .footer-brand p {
+            color: rgba(255,255,255,0.45);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+        }
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer-col a {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.88rem;
+            transition: var(--transition);
+        }
+        .footer-col a:hover { color: var(--gold); }
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 0;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.8rem;
+        }
+        .footer-legal {
+            display: flex;
+            gap: 24px;
+        }
+        .footer-legal a {
+            color: rgba(255,255,255,0.3);
+            font-size: 0.8rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .footer-legal a:hover { color: var(--gold); }
+
+        /* === LEGAL OVERLAYS === */
+        .legal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+        .legal-overlay.active {
+            display: flex;
+        }
+        .legal-content {
+            background: var(--white);
+            border-radius: var(--radius);
+            max-width: 700px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 48px;
+            position: relative;
+        }
+        .legal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--cream);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            transition: var(--transition);
+        }
+        .legal-close:hover { background: var(--cream-dark); }
+        .legal-content h2 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--navy);
+            margin-bottom: 24px;
+        }
+        .legal-content h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-top: 24px;
+            margin-bottom: 8px;
+        }
+        .legal-content p {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        /* === COOKIE BANNER === */
+        .cookie-banner {
+            display: none;
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            right: 24px;
+            max-width: 480px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 24px;
+            z-index: 9998;
+        }
+        .cookie-banner.active { display: block; }
+        .cookie-banner p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .cookie-btns {
+            display: flex;
+            gap: 12px;
+        }
+        .cookie-accept {
+            flex: 1;
+            padding: 10px;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .cookie-decline {
+            padding: 10px 16px;
+            background: transparent;
+            border: 1px solid rgba(26,39,68,0.15);
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        /* === WhatsApp Float === */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            width: 56px;
+            height: 56px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+            transition: var(--transition);
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+        }
+        .whatsapp-float svg { width: 28px; height: 28px; }
+
+        /* === MOBILE === */
+        @media (max-width: 1024px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .nav-phone { display: flex; }
+
+            .hero h1 { font-size: 2.2rem; }
+
+            .counters-grid { grid-template-columns: repeat(2, 1fr); }
+
+            .finder-cards { grid-template-columns: 1fr; max-width: 400px; }
+
+            .service-row {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .service-row:nth-child(even) .service-image { order: 0; }
+            .service-row:nth-child(even) .service-text { order: 0; }
+
+            .valuation-inner { grid-template-columns: 1fr; }
+
+            .testimonials-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .process-steps::before { display: none; }
+
+            .about-grid { grid-template-columns: 1fr; }
+
+            .contact-grid { grid-template-columns: 1fr; }
+
+            .footer-main {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero { min-height: auto; padding-top: 72px; }
+            .hero-content { padding: 48px 24px 60px; }
+            .hero h1 { font-size: 1.8rem; }
+            .hero-sub { font-size: 1rem; }
+            .hero-ctas { flex-direction: column; }
+            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+            .hero-trust { flex-wrap: wrap; gap: 12px; }
+            .hero-trust-divider { display: none; }
+
+            .counters-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .counter-number { font-size: 2rem; }
+
+            .process-steps { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+
+            .about-values { grid-template-columns: 1fr; }
+
+            .form-row { grid-template-columns: 1fr; }
+
+            .aachen-band { height: 300px; }
+
+            .footer-main { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+
+            .section-pad { padding: 64px 0; }
+        }
+
+        /* === Mobile Nav Overlay === */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--white);
+            padding: 24px;
+            flex-direction: column;
+        }
+        .mobile-nav.active {
+            display: flex;
+        }
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--navy);
+        }
+        .mobile-nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+        }
+        .mobile-nav-links a {
+            display: block;
+            padding: 16px 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--navy);
+            border-bottom: 1px solid rgba(26,39,68,0.06);
+        }
+        .mobile-nav-cta {
+            margin-top: auto;
+            padding-top: 24px;
+        }
+        .mobile-nav-cta a {
+            display: block;
+            text-align: center;
+            padding: 16px;
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 50px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<!-- === NAV === -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+            <div class="nav-logo-icon">LG</div>
+            <div class="nav-logo-text">
+                Laura Garcia
+                <small>Immobilien GmbH</small>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#finder">Immobilien</a></li>
+            <li><a href="#services">Leistungen</a></li>
+            <li><a href="#about">Ueber uns</a></li>
+            <li><a href="#testimonials">Kundenstimmen</a></li>
+            <li><a href="#contact" class="nav-cta">Kontakt aufnehmen</a></li>
+        </ul>
+        <a href="tel:024197903355" class="nav-phone">
+            <i data-lucide="phone" style="width:16px;height:16px;"></i>
+            0241 979 033 55
+        </a>
+        <button class="mobile-toggle" onclick="document.getElementById('mobileNav').classList.add('active')" aria-label="Menue oeffnen">
+            <i data-lucide="menu" style="width:24px;height:24px;"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- === MOBILE NAV === -->
+<div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+        <div class="nav-logo">
+            <div class="nav-logo-icon">LG</div>
+            <div class="nav-logo-text">Laura Garcia<small>Immobilien GmbH</small></div>
+        </div>
+        <button class="mobile-nav-close" onclick="document.getElementById('mobileNav').classList.remove('active')" aria-label="Menue schliessen">
+            <i data-lucide="x" style="width:24px;height:24px;"></i>
+        </button>
+    </div>
+    <ul class="mobile-nav-links">
+        <li><a href="#finder" onclick="document.getElementById('mobileNav').classList.remove('active')">Immobilien</a></li>
+        <li><a href="#services" onclick="document.getElementById('mobileNav').classList.remove('active')">Leistungen</a></li>
+        <li><a href="#about" onclick="document.getElementById('mobileNav').classList.remove('active')">Ueber uns</a></li>
+        <li><a href="#testimonials" onclick="document.getElementById('mobileNav').classList.remove('active')">Kundenstimmen</a></li>
+        <li><a href="#process" onclick="document.getElementById('mobileNav').classList.remove('active')">So funktioniert es</a></li>
+    </ul>
+    <div class="mobile-nav-cta">
+        <a href="#contact" onclick="document.getElementById('mobileNav').classList.remove('active')">Kontakt aufnehmen</a>
+    </div>
+</div>
+
+<!-- === HERO === -->
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <img src="https://cmspics.onoffice.de/LGI/300px/aachener-dom-mit-altstadt.jpg" alt="Aachener Dom und Altstadt - Immobilien in Aachen" loading="eager">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <i data-lucide="award"></i>
+            Top 5 Immobilienmakler in Aachen
+        </div>
+        <h1>Dein naechstes Zuhause wartet in der <span class="gold">Kaiserstadt</span></h1>
+        <p class="hero-sub">Ob du kaufen, verkaufen oder vermieten willst — wir begleiten dich persoenlich. Seit 2013 in Aachen. Mit Herz und Expertise.</p>
+        <div class="hero-ctas">
+            <a href="#finder" class="btn-primary">
+                <i data-lucide="search"></i>
+                Immobilie finden
+            </a>
+            <a href="#valuation" class="btn-secondary">
+                <i data-lucide="trending-up"></i>
+                Kostenlose Wertermittlung
+            </a>
+        </div>
+        <div class="hero-trust">
+            <div class="hero-trust-item">
+                <i data-lucide="star"></i>
+                4.8 Sterne auf Google
+            </div>
+            <div class="hero-trust-divider"></div>
+            <div class="hero-trust-item">
+                <i data-lucide="home"></i>
+                125+ vermittelte Objekte
+            </div>
+            <div class="hero-trust-divider"></div>
+            <div class="hero-trust-item">
+                <i data-lucide="clock"></i>
+                Auch am Wochenende erreichbar
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- === COUNTERS === -->
+<section class="counters">
+    <div class="container">
+        <div class="counters-grid">
+            <div class="counter-item reveal">
+                <div class="counter-number" data-target="125">0</div>
+                <div class="counter-label">Vermittelte Objekte</div>
+            </div>
+            <div class="counter-item reveal">
+                <div class="counter-number" data-target="156">0</div>
+                <div class="counter-label">Google Bewertungen</div>
+            </div>
+            <div class="counter-item reveal">
+                <div class="counter-number" data-target="12">0</div>
+                <div class="counter-label">Jahre in Aachen</div>
+            </div>
+            <div class="counter-item reveal">
+                <div class="counter-number" data-target="48" data-suffix="h">0</div>
+                <div class="counter-label">Ø Stunden bis zur Antwort</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- === WAS SUCHST DU? — Signature Feature === -->
+<section class="finder section-pad" id="finder">
+    <div class="container">
+        <div class="finder-header reveal">
+            <span class="eyebrow">Dein naechster Schritt</span>
+            <h2>Was suchst du?</h2>
+            <p>Waehle deinen Weg — wir kuemmern uns um den Rest.</p>
+        </div>
+        <div class="finder-cards">
+            <div class="finder-card reveal" onclick="window.open('https://www.lg-immo.com/immobilien.xhtml','_blank')">
+                <div class="finder-card-icon"><i data-lucide="key"></i></div>
+                <h3>Immobilie kaufen oder mieten</h3>
+                <p>Vom Studio bis zur Villa — entdecke aktuelle Objekte in Aachen und Umgebung.</p>
+                <span class="finder-card-link">Angebote ansehen <i data-lucide="arrow-right"></i></span>
+            </div>
+            <div class="finder-card reveal" onclick="document.getElementById('valuation').scrollIntoView({behavior:'smooth'})">
+                <div class="finder-card-icon"><i data-lucide="bar-chart-3"></i></div>
+                <h3>Immobilie verkaufen</h3>
+                <p>Kostenlose Marktwertanalyse. Professionelle Vermarktung. Bestmoeglicher Preis.</p>
+                <span class="finder-card-link">Wert erfahren <i data-lucide="arrow-right"></i></span>
+            </div>
+            <div class="finder-card reveal" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+                <div class="finder-card-icon"><i data-lucide="building-2"></i></div>
+                <h3>Hausverwaltung und Gebaeudemanagement</h3>
+                <p>Verwaltung, Hausmeisterservice, Entruempelung — alles aus einer Hand.</p>
+                <span class="finder-card-link">Beratung anfragen <i data-lucide="arrow-right"></i></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- === LEISTUNGEN === -->
+<section class="services section-pad" id="services">
+    <div class="container">
+        <div class="services-header reveal">
+            <span class="eyebrow">Was wir fuer dich tun</span>
+            <h2>Mehr als nur Makler</h2>
+            <p>Von der Wertermittlung bis zur Schluesseluebergabe — und darueber hinaus.</p>
+        </div>
+        <div class="services-rows">
+            <div class="service-row reveal">
+                <div class="service-image">
+                    <img src="https://cmspics.onoffice.de/LGI/300px/paar-blickt-auf-neues-einfamilienhaus.jpg" alt="Paar vor ihrem neuen Eigenheim in Aachen" loading="lazy">
+                </div>
+                <div class="service-text">
+                    <h3>Fuer Kaeufer und Mieter</h3>
+                    <p>Du suchst dein neues Zuhause in Aachen? Ob Eigentumswohnung fuer den Start, Einfamilienhaus fuer die Familie oder Anlageobjekt fuer dein Portfolio — wir finden, was zu dir passt.</p>
+                    <ul class="service-features">
+                        <li><i data-lucide="check"></i> Persoenliche Immobiliensuche nach deinen Kriterien</li>
+                        <li><i data-lucide="check"></i> Begleitung von Besichtigung bis Notartermin</li>
+                        <li><i data-lucide="check"></i> Finanzierungsberatung und Energieberatung</li>
+                        <li><i data-lucide="check"></i> Auch Auslandsimmobilien — Kroatien, Sardinien, Frankreich</li>
+                    </ul>
+                    <a href="https://www.lg-immo.com/immobilien.xhtml" target="_blank" class="btn-outline">
+                        Aktuelle Objekte <i data-lucide="external-link"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="service-row reveal">
+                <div class="service-image">
+                    <img src="https://cmspics.onoffice.de/LGI/300px/altbau-wohnung-mit-holzbalken.jpg" alt="Stilvoller Altbau in Aachen - Immobilienvermittlung" loading="lazy">
+                </div>
+                <div class="service-text">
+                    <h3>Fuer Eigentuemer</h3>
+                    <p>Deine Immobilie verdient den bestmoeglichen Preis — und einen Kaeufer, dem du vertraust. Wir kuemmern uns um alles: Wertermittlung, Exposee, Vermarktung, Behoerdengaenge und Notartermine.</p>
+                    <ul class="service-features">
+                        <li><i data-lucide="check"></i> Kostenlose, professionelle Marktwertanalyse</li>
+                        <li><i data-lucide="check"></i> Professionelle Fotografie und virtuelle Rundgaenge</li>
+                        <li><i data-lucide="check"></i> Gezielte Ansprache qualifizierter Interessenten</li>
+                        <li><i data-lucide="check"></i> Energieausweis inklusive</li>
+                    </ul>
+                    <a href="#valuation" class="btn-outline">
+                        Kostenlose Bewertung <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="service-row reveal">
+                <div class="service-image">
+                    <img src="https://cmspics.onoffice.de/LGI/300px/modernes-einfamilienhaus.jpg" alt="Modernes Einfamilienhaus - Hausverwaltung Aachen" loading="lazy">
+                </div>
+                <div class="service-text">
+                    <h3>Gebaeudemanagement</h3>
+                    <p>Hausverwaltung, die sich wirklich kuemmert. Dazu Hausmeisterservice, Entruempelung und Homestaging — damit deine Immobilie in bestem Zustand bleibt oder glaenzt.</p>
+                    <ul class="service-features">
+                        <li><i data-lucide="check"></i> WEG- und Mietverwaltung</li>
+                        <li><i data-lucide="check"></i> Zuverlaessiger Hausmeisterservice</li>
+                        <li><i data-lucide="check"></i> Entruempelung und Reinigung</li>
+                        <li><i data-lucide="check"></i> Professionelles Homestaging vor Verkauf</li>
+                    </ul>
+                    <a href="#contact" class="btn-outline">
+                        Lass dich beraten <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- === MARKTWERT CTA === -->
+<section class="valuation-band" id="valuation">
+    <div class="container">
+        <div class="valuation-inner">
+            <div class="valuation-text reveal">
+                <span class="eyebrow" style="color:var(--gold-light);">Fuer Eigentuemer</span>
+                <h2>Was ist deine Immobilie heute wert?</h2>
+                <p>Der Aachener Markt bewegt sich. Eine fundierte Wertermittlung ist der erste Schritt zum bestmoeglichen Verkaufspreis. Kostenlos. Unverbindlich. Ehrlich.</p>
+                <a href="#contact" class="btn-primary" style="margin-top:8px;">
+                    <i data-lucide="calculator"></i>
+                    Jetzt Wert erfahren
+                </a>
+            </div>
+            <div class="valuation-features reveal">
+                <div class="val-feature">
+                    <div class="val-feature-icon"><i data-lucide="search"></i></div>
+                    <div>
+                        <h4>Marktanalyse</h4>
+                        <p>Vergleichbare Objekte, aktuelle Nachfrage, Preisentwicklung im Viertel</p>
+                    </div>
+                </div>
+                <div class="val-feature">
+                    <div class="val-feature-icon"><i data-lucide="camera"></i></div>
+                    <div>
+                        <h4>Professionelles Exposee</h4>
+                        <p>Hochwertige Fotos, virtuelle Tour, zielgruppen-gerechte Praesentation</p>
+                    </div>
+                </div>
+                <div class="val-feature">
+                    <div class="val-feature-icon"><i data-lucide="shield-check"></i></div>
+                    <div>
+                        <h4>Kaeufer-Qualifizierung</h4>
+                        <p>Wir pruefen Bonität und ernsthaftes Interesse — keine Besichtigungstouristen</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- === TESTIMONIALS === -->
+<section class="testimonials section-pad" id="testimonials">
+    <div class="container">
+        <div class="testimonials-header reveal">
+            <span class="eyebrow">Das sagen unsere Kunden</span>
+            <div class="google-stars">
+                <span class="stars">★★★★★</span>
+                <span>4.8</span>
+            </div>
+            <p class="review-count">Basierend auf 156 Google Bewertungen</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>Sehr nette und kundenfreundliche Mitarbeiter, denen das Wohl des Mieters an erster Stelle steht. Bei Fragen und Problemen immer erreichbar und es wird schnellstmoeglich nach Loesungen gesucht.</p>
+                <div class="testimonial-author">Lukas L.</div>
+                <div class="testimonial-role">Mieter</div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>Sehr fachkompetente Beratung und Abwicklung beim Immobilienverkauf. Netter Kontakt, sehr empfehlenswert.</p>
+                <div class="testimonial-author">Brigitte H.</div>
+                <div class="testimonial-role">Eigentuemerin</div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">★★★★★</div>
+                <p>Sehr gute und unkomplizierte Kommunikation. War bei allen Rueckfragen stets zur Stelle und hat uns eine wundervolle Wohnung vermittelt.</p>
+                <div class="testimonial-author">Zufriedener Kunde</div>
+                <div class="testimonial-role">Kaeufer</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- === PROZESS === -->
+<section class="process section-pad" id="process">
+    <div class="container">
+        <div class="process-header reveal">
+            <span class="eyebrow">In 4 Schritten zum Ziel</span>
+            <h2>So arbeiten wir zusammen</h2>
+            <p>Transparent, persoenlich und immer auf Augenhoehe.</p>
+        </div>
+        <div class="process-steps">
+            <div class="process-step reveal">
+                <div class="step-number">1</div>
+                <h3>Erstgespraech</h3>
+                <p>Wir lernen dich kennen, verstehen deine Situation und beraten dich ehrlich.</p>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-number">2</div>
+                <h3>Strategie</h3>
+                <p>Individuelle Vermarktung oder zielgerichtete Suche — massgeschneidert fuer dich.</p>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-number">3</div>
+                <h3>Umsetzung</h3>
+                <p>Besichtigungen, Verhandlungen, Behoerdengaenge — wir kuemmern uns um alles.</p>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-number">4</div>
+                <h3>Abschluss</h3>
+                <p>Notartermin, Schluesseluebergabe, zufriedene Gesichter. Auch danach sind wir fuer dich da.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- === ÜBER UNS === -->
+<section class="about section-pad" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image reveal">
+                <img src="https://cmspics.onoffice.de/LGI/300px/maklerbuero-aachen.jpg" alt="Laura Garcia Immobilien Buero in Aachen" loading="lazy">
+                <div class="about-image-badge">
+                    <strong>Seit 2013</strong>
+                    in der Kaiserstadt
+                </div>
+            </div>
+            <div class="about-text reveal">
+                <span class="eyebrow">Ueber Laura Garcia Immobilien</span>
+                <h2>Persoenlich. Kompetent. Fuer dich da.</h2>
+                <p>Angefangen in Herzogenrath, seit 2014 mitten in Aachen — auf der Luetticher Strasse 58. Was als kleine Maklerfirma begann, ist heute ein eingespieltes Team aus erfahrenen Immobilienexperten.</p>
+                <p>Unser Geschaeftsfuehrer Jahangir Ketabchy und das Team stehen fuer ehrliche Beratung, schnelle Reaktionszeiten und eine Vermarktung, die Ergebnisse bringt. Auch am Wochenende.</p>
+                <div class="about-values">
+                    <div class="about-value"><i data-lucide="heart"></i><span>Ehrlichkeit</span></div>
+                    <div class="about-value"><i data-lucide="shield"></i><span>Vertrauen</span></div>
+                    <div class="about-value"><i data-lucide="target"></i><span>Kompetenz</span></div>
+                    <div class="about-value"><i data-lucide="handshake"></i><span>Fairness</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- === AACHEN BAND === -->
+<section class="aachen-band reveal">
+    <img src="https://cmspics.onoffice.de/LGI/300px/altbau-aachen.jpg" alt="Altbauten in Aachen - Immobilienmarkt" loading="lazy">
+    <div class="aachen-band-overlay">
+        <div class="aachen-band-text">
+            <h2>Die Kaiserstadt ist unser Zuhause</h2>
+            <p>Vom Frankenberger Viertel bis Burtscheid, vom Lousberg bis zum historischen Zentrum — wir kennen jeden Winkel. Und finden genau das Richtige fuer dich.</p>
+        </div>
+    </div>
+</section>
+
+<!-- === KONTAKT === -->
+<section class="contact section-pad" id="contact">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="contact-info reveal">
+                <span class="eyebrow">Die letzte Seite</span>
+                <h2>Lass uns reden</h2>
+                <p>Ob Frage, Anliegen oder konkreter Wunsch — schreib uns oder ruf an. Wir melden uns innerhalb von 48 Stunden. Versprochen.</p>
+                <div class="contact-details">
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon"><i data-lucide="map-pin"></i></div>
+                        <div class="contact-detail-text">
+                            <strong>Adresse</strong>
+                            Luetticher Str. 58, 52064 Aachen
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon"><i data-lucide="phone"></i></div>
+                        <div class="contact-detail-text">
+                            <strong>Telefon</strong>
+                            <a href="tel:024197903355">0241 979 033 55</a>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon"><i data-lucide="mail"></i></div>
+                        <div class="contact-detail-text">
+                            <strong>E-Mail</strong>
+                            <a href="mailto:info@lg-immo.com">info@lg-immo.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon"><i data-lucide="clock"></i></div>
+                        <div class="contact-detail-text">
+                            <strong>Erreichbarkeit</strong>
+                            Mo-Fr und nach Terminvereinbarung auch Sa/So
+                        </div>
+                    </div>
+                </div>
+                <!-- IVD Partner -->
+                <div style="display:flex;align-items:center;gap:12px;opacity:0.5;">
+                    <span style="font-size:0.8rem;color:var(--text-muted);">Mitglied im</span>
+                    <img src="https://cmspics.onoffice.de/Hirschmann//Partner/ivd.jpg" alt="IVD - Immobilienverband Deutschland" style="height:36px;width:auto;object-fit:contain;">
+                </div>
+            </div>
+            <div class="contact-form-wrap reveal">
+                <h3>Schreib uns direkt</h3>
+                <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="DEIN_WEB3FORMS_KEY">
+                    <input type="hidden" name="subject" value="Neue Anfrage von der Website">
+                    <input type="hidden" name="from_name" value="Laura Garcia Immobilien Website">
+                    <input type="checkbox" name="botcheck" style="display:none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Dein Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefon</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Fuer Rueckruf">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-Mail</label>
+                        <input type="email" id="email" name="email" required placeholder="Deine E-Mail-Adresse">
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">Wobei koennen wir helfen?</label>
+                        <select id="interest" name="interest">
+                            <option value="">Bitte waehlen...</option>
+                            <option value="Kaufen">Ich suche eine Immobilie zum Kauf</option>
+                            <option value="Mieten">Ich suche eine Mietwohnung</option>
+                            <option value="Verkaufen">Ich moechte meine Immobilie verkaufen</option>
+                            <option value="Vermieten">Ich moechte meine Immobilie vermieten</option>
+                            <option value="Wertermittlung">Ich wuensche eine Wertermittlung</option>
+                            <option value="Hausverwaltung">Hausverwaltung / Gebaeudemanagement</option>
+                            <option value="Sonstiges">Sonstiges</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Nachricht</label>
+                        <textarea id="message" name="message" placeholder="Erzaehl uns von deinem Anliegen..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">
+                        <i data-lucide="send"></i>
+                        Nachricht senden
+                    </button>
+                </form>
+                <div class="form-success" id="formSuccess">
+                    <i data-lucide="check-circle-2"></i>
+                    <h3>Nachricht gesendet</h3>
+                    <p>Wir melden uns schnellstmoeglich bei dir. Meist innerhalb von 48 Stunden.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- === FOOTER === -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">LG</div>
+                    <div class="footer-logo-text">
+                        Laura Garcia
+                        <small>Immobilien GmbH</small>
+                    </div>
+                </div>
+                <p>Dein persoenlicher Immobilienmakler in der Kaiserstadt Aachen. Seit 2013. Ehrlich, kompetent, fair.</p>
+                <p style="font-size:0.8rem;">Luetticher Str. 58 · 52064 Aachen<br>Tel. 0241 979 033 55</p>
+            </div>
+            <div class="footer-col">
+                <h4>Immobilien</h4>
+                <ul>
+                    <li><a href="https://www.lg-immo.com/haeuser.xhtml" target="_blank">Haeuser</a></li>
+                    <li><a href="https://www.lg-immo.com/eigentumswohnungen.xhtml" target="_blank">Eigentumswohnungen</a></li>
+                    <li><a href="https://www.lg-immo.com/wohnungen.xhtml" target="_blank">Mietwohnungen</a></li>
+                    <li><a href="https://www.lg-immo.com/gewerbeimmobilien.xhtml" target="_blank">Gewerbe</a></li>
+                    <li><a href="https://www.lg-immo.com/auslandsimmobilien.xhtml" target="_blank">Auslandsimmobilien</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Leistungen</h4>
+                <ul>
+                    <li><a href="https://www.lg-immo.com/fuer-eigentuemer.xhtml" target="_blank">Fuer Eigentuemer</a></li>
+                    <li><a href="https://www.lg-immo.com/hausverwaltung.xhtml" target="_blank">Hausverwaltung</a></li>
+                    <li><a href="https://www.lg-immo.com/hausmeisterservice.xhtml" target="_blank">Hausmeisterservice</a></li>
+                    <li><a href="https://www.lg-immo.com/homstaging-aachen.xhtml" target="_blank">Homestaging</a></li>
+                    <li><a href="https://www.lg-immo.com/immobilienfinanzierung.xhtml" target="_blank">Finanzierung</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Unternehmen</h4>
+                <ul>
+                    <li><a href="https://www.lg-immo.com/ueber-uns.xhtml" target="_blank">Ueber uns</a></li>
+                    <li><a href="https://www.lg-immo.com/team.xhtml" target="_blank">Team</a></li>
+                    <li><a href="https://www.lg-immo.com/karriere.xhtml" target="_blank">Karriere</a></li>
+                    <li><a href="https://www.lg-immo.com/referenzen.xhtml" target="_blank">Kundenmeinungen</a></li>
+                    <li><a href="https://www.lg-immo.com/kontakt.xhtml" target="_blank">Kontakt</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Laura Garcia Immobilien GmbH. Alle Rechte vorbehalten.</span>
+            <div class="footer-legal">
+                <a onclick="document.getElementById('impressumOverlay').classList.add('active')">Impressum</a>
+                <a onclick="document.getElementById('datenschutzOverlay').classList.add('active')">Datenschutz</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- === WhatsApp Float === -->
+<a href="https://wa.me/4924197903355" target="_blank" class="whatsapp-float" aria-label="WhatsApp Nachricht senden">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- === IMPRESSUM OVERLAY === -->
+<div class="legal-overlay" id="impressumOverlay" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="legal-content">
+        <button class="legal-close" onclick="document.getElementById('impressumOverlay').classList.remove('active')" aria-label="Schliessen"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+        <h2>Impressum</h2>
+        <p><strong>Laura Garcia Immobilien GmbH</strong><br>
+        Inh. Jahangir Ketabchy<br>
+        Luetticher Str. 58<br>
+        52064 Aachen</p>
+
+        <p><strong>Telefon:</strong> 0241 97903355<br>
+        <strong>Fax:</strong> 0241 97903357<br>
+        <strong>E-Mail:</strong> info@lg-immo.com<br>
+        <strong>Web:</strong> www.lg-immo.com</p>
+
+        <p><strong>Vertretungsberechtigter Geschaeftsfuehrer:</strong> Jahangir Ketabchy Eghdam</p>
+        <p><strong>Handelsregister:</strong> Amtsgericht Aachen, HRB 22158<br>
+        <strong>USt-IdNr.:</strong> DE320051144<br>
+        <strong>Berufskammer:</strong> IHK Aachen<br>
+        <strong>Berufsaufsichtsbehoerde:</strong> StaedteRegion Aachen, StaedteRegionsrat, Zollernstr. 20, 52070 Aachen</p>
+
+        <h3>Streitschlichtung</h3>
+        <p>Die Europaeische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: https://ec.europa.eu/consumers/odr. Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+        <h3>Haftung fuer Inhalte</h3>
+        <p>Als Diensteanbieter sind wir gemaess § 7 Abs.1 TMG fuer eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, uebermittelte oder gespeicherte fremde Informationen zu ueberwachen oder nach Umstaenden zu forschen, die auf eine rechtswidrige Taetigkeit hinweisen.</p>
+
+        <h3>Haftung fuer Links</h3>
+        <p>Unser Angebot enthaelt Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb koennen wir fuer diese fremden Inhalte auch keine Gewaehr uebernehmen. Fuer die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.</p>
+    </div>
+</div>
+
+<!-- === DATENSCHUTZ OVERLAY === -->
+<div class="legal-overlay" id="datenschutzOverlay" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="legal-content">
+        <button class="legal-close" onclick="document.getElementById('datenschutzOverlay').classList.remove('active')" aria-label="Schliessen"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
+        <h2>Datenschutzerklaerung</h2>
+
+        <h3>1. Datenschutz auf einen Blick</h3>
+        <p>Die folgenden Hinweise geben einen einfachen Ueberblick darueber, was mit deinen personenbezogenen Daten passiert, wenn du diese Website besuchst. Verantwortlich: Laura Garcia Immobilien GmbH, Luetticher Str. 58, 52064 Aachen, info@lg-immo.com.</p>
+
+        <h3>2. Hosting</h3>
+        <p>Diese Website wird extern gehostet. Die personenbezogenen Daten, die auf dieser Website erfasst werden, werden auf den Servern des Hosters gespeichert. Es kann sich um IP-Adressen, Kontaktanfragen, Meta- und Kommunikationsdaten, Vertragsdaten, Kontaktdaten, Namen, Websitezugriffe und sonstige Daten handeln.</p>
+
+        <h3>3. Kontaktformular</h3>
+        <p>Wenn du uns per Kontaktformular Anfragen zukommen laesst, werden deine Angaben aus dem Anfrageformular inklusive der von dir dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage bei uns gespeichert. Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO.</p>
+
+        <h3>4. Google Fonts</h3>
+        <p>Diese Seite nutzt zur einheitlichen Darstellung von Schriftarten so genannte Google Fonts, die von Google bereitgestellt werden. Beim Aufruf einer Seite laedt dein Browser die benoetigten Fonts in deinen Browsercache, um Texte und Schriftarten korrekt anzuzeigen.</p>
+
+        <h3>5. Lucide Icons</h3>
+        <p>Diese Website verwendet Lucide Icons, eine Open-Source-Iconbibliothek. Die Icons werden ueber ein CDN geladen.</p>
+
+        <h3>6. Cookies</h3>
+        <p>Diese Website verwendet nur technisch notwendige Cookies zur Speicherung deiner Cookie-Einstellungen. Ein Tracking durch Drittanbieter-Cookies findet nur statt, wenn du dem aktiv zustimmst.</p>
+
+        <h3>7. Deine Rechte</h3>
+        <p>Du hast jederzeit das Recht auf unentgeltliche Auskunft ueber deine gespeicherten personenbezogenen Daten, deren Herkunft und Empfaenger und den Zweck der Datenverarbeitung sowie ein Recht auf Berichtigung oder Loeschung dieser Daten. Hierzu kannst du dich jederzeit an uns wenden.</p>
+    </div>
+</div>
+
+<!-- === COOKIE BANNER === -->
+<div class="cookie-banner" id="cookieBanner">
+    <p>Diese Website nutzt Cookies fuer die Grundfunktion. Tracking erfolgt nur mit deiner Zustimmung.</p>
+    <div class="cookie-btns">
+        <button class="cookie-accept" onclick="acceptCookies()">Akzeptieren</button>
+        <button class="cookie-decline" onclick="declineCookies()">Nur notwendige</button>
+    </div>
+</div>
+
+<script>
+    // === Lucide Icons ===
+    lucide.createIcons();
+
+    // === Scroll Reveal ===
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, i * 80);
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => revealObserver.observe(el));
+
+    // === Nav Scroll ===
+    window.addEventListener('scroll', () => {
+        document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // === Counter Animation ===
+    const counterEls = document.querySelectorAll('.counter-number');
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const target = parseInt(el.dataset.target);
+                const suffix = el.dataset.suffix || '+';
+                let current = 0;
+                const increment = Math.ceil(target / 50);
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    el.textContent = current + (current === target ? suffix : '');
+                }, 30);
+                counterObserver.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+    counterEls.forEach(el => counterObserver.observe(el));
+
+    // === Form Submit ===
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const form = this;
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        }).then(response => {
+            if (response.ok) {
+                form.style.display = 'none';
+                document.getElementById('formSuccess').classList.add('active');
+                lucide.createIcons();
+            }
+        }).catch(() => {
+            form.style.display = 'none';
+            document.getElementById('formSuccess').classList.add('active');
+            lucide.createIcons();
+        });
+    });
+
+    // === Cookie Banner ===
+    if (!localStorage.getItem('cookieConsent')) {
+        setTimeout(() => {
+            document.getElementById('cookieBanner').classList.add('active');
+        }, 2000);
+    }
+
+    function acceptCookies() {
+        localStorage.setItem('cookieConsent', 'accepted');
+        document.getElementById('cookieBanner').classList.remove('active');
+    }
+
+    function declineCookies() {
+        localStorage.setItem('cookieConsent', 'declined');
+        document.getElementById('cookieBanner').classList.remove('active');
+    }
+
+    // === Scroll Restoration ===
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+</script>
+
+</body>
+</html>
